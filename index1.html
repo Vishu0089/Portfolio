@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vishu Sharma | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #111a2f;
+      --text: #e6eef8;
+      --muted: #9aa4b2;
+      --accent: #00e6c3;
+      --glass: rgba(255, 255, 255, 0.03);
+      --max-width: 1100px;
+
+      /* Light theme colors */
+      --bg-light: #f0f4f8;
+      --card-light: #ffffff;
+      --text-light: #0a0f1a;
+      --muted-light: #374151;
+      --accent-light: #0077ff;
+    }
+
+    [data-theme="light"] {
+      --bg: var(--bg-light);
+      --card: var(--card-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --glass: rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-top: 80px; /* space for fixed navbar */
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    /* ===== FIXED NAVBAR ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 200;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 20px;
+      border-radius: 0 0 12px 12px;
+      transition: all 0.3s ease;
+    }
+
+    [data-theme="dark"] .nav {
+      background: rgba(11, 18, 32, 0.96);
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
+    }
+
+    [data-theme="light"] .nav {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .nav-links a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .icon-btn:hover {
+      background: var(--glass);
+      color: var(--accent);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.4rem;
+      margin: 0;
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-img {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 0 20px var(--accent);
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    [data-theme="light"] .btn {
+      background: linear-gradient(90deg, var(--accent), #0077ff);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 119, 255, 0.25);
+    }
+
+    [data-theme="dark"] .btn {
+      background: linear-gradient(90deg, var(--accent), #30d8b5);
+      color: #fff;
+      box-shadow: 0 8px 25px rgba(48, 216, 181, 0.3);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid var(--muted);
+      color: var(--muted);
+      box-shadow: none;
+    }
+
+    .btn.secondary:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* ===== SKILLS SECTION ===== */
+    #skills {
+      margin-top: 60px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+
+    .skill-card:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin: 40px 0;
+      font-size: 14px;
+    }
+
+    /* ===== SOCIAL BUTTONS ===== */
+.social-links {
+  display: flex;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--accent);
+  border: 1px solid var(--glass);
+  transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+[data-theme="light"] .social-btn {
+  background: #f5f7fa;
+  color: var(--accent);
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+[data-theme="light"] .social-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ===== CONTACT FORM ===== */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.name-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.field label {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.field input,
+.field textarea {
+  padding: 10px 12px;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 8px;
+  font-size: 15px;
+  background: var(--card);
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .field input,
+[data-theme="dark"] .field textarea {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(0, 255, 200, 0.1);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-start;
+  margin-top: 10px;
+}
+
+.msg-item {
+  background: var(--card);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+[data-theme="light"] .field input,
+[data-theme="light"] .field textarea {
+  background: #fff;
+  border: 1px solid #ccc;
+  color: #111;
+}
+
+/* ===== CERTIFICATES SECTION ===== */
+#certificates {
+  background: var(--bg);
+  padding: -1px 28px;
+}
+
+#certificates h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+#certificates p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.upload-box { margin-bottom: 20px; }
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.cert-card {
+  background: var(--card);
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.cert-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.cert-card .actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cert-card button {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cert-card button.view { background: var(--accent); color: #fff; }
+.cert-card button.download { background: #4f4f4f; color: #fff; }
+.cert-card button.delete { background: #c0392b; color: #fff; }
+
+.cert-card button {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Default colors */
+.cert-card button.view {
+  background: var(--accent);
+  color: #fff;
+}
+
+.cert-card button.download {
+  background: #4f4f4f;
+  color: #fff;
+}
+
+.cert-card button.delete {
+  background: #c0392b;
+  color: #fff;
+}
+
+/* Hover effects — now consistent */
+.cert-card button.view:hover {
+  background: linear-gradient(90deg, var(--accent), #30d8b5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 255, 200, 0.3);
+}
+
+.cert-card button.download:hover {
+  background: linear-gradient(90deg, #4f4f4f, #777);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(80, 80, 80, 0.4);
+}
+
+.cert-card button.delete:hover {
+  background: linear-gradient(90deg, #c0392b, #e74c3c);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(231, 76, 60, 0.4);
+}
+
+
+[data-theme="light"] .cert-card {
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.cert-card {
+  background: var(--card);
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.cert-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.cert-card .actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cert-card button {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cert-card button.view { background: var(--accent); color: #fff; }
+.cert-card button.download { background: #4f4f4f; color: #fff; }
+
+
+/* ===== ABOUT SECTION ===== */
+.about-section {
+  margin-top: 60px;
+}
+
+.about-section h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.about-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+
+.about-summary {
+  flex: 2;
+  min-width: 280px;
+}
+
+.about-summary h3 {
+  color: var(--accent);
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.about-summary p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.about-buttons {
+  margin-top: 22px;
+  display: flex;
+  gap: 14px;
+}
+
+.about-facts {
+  flex: 1;
+  min-width: 240px;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 18px 22px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+[data-theme="light"] .about-facts {
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.about-facts h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.about-facts ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.about-facts li {
+  margin-bottom: 6px;
+}
+
+/* ===== ABOUT SECTION (Box Layout) ===== */
+.about-section {
+  margin-top: 60px;
+}
+
+.about-section h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.about-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 22px;
+}
+
+.about-card {
+  flex: 1;
+  min-width: 280px;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 24px 28px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+[data-theme="light"] .about-card {
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.about-card h3 {
+  color: var(--accent);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.about-card p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.about-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.about-card li {
+  margin-bottom: 8px;
+}
+
+.about-buttons {
+  margin-top: 18px;
+  display: flex;
+  gap: 14px;
+}
+
+/* ===== PROJECTS SECTION ===== */
+.projects-section {
+  margin-top: 60px;
+}
+
+.projects-section h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.project-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 24px 28px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+}
+
+[data-theme="light"] .project-card {
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.project-card h3 {
+  color: var(--accent);
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.project-card p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.project-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+
+/* ===== GALLERY MODAL ===== */
+.gallery-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.gallery-modal.active {
+  display: flex;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.gallery-modal img {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.6);
+  margin-bottom: 20px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 32px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.close-btn:hover {
+  color: var(--accent);
+}
+
+.gallery-nav {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+
+
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand">Vishu Sharma</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="icon-btn">🌙</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ===== HERO ===== -->
+<section class="hero" id="about">
+  <div class="hero-text">
+    <h1>Hello, I'm <span style="color:var(--accent)">Vishu Sharma</span></h1>
+    <p>MCA (Hons) Data Science Student | Data Analyst | Python | SQL | Tableau | Power BI</p>
+
+    <div class="cta">
+      <a class="btn" href="Vishu_sharma_cv.pdf" download>Download CV</a>
+      <a class="btn secondary" href="#contact">Contact Me</a>
+    </div>
+
+    <!-- 🔗 SOCIAL ICON BUTTONS -->
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/vishu-sharma-822309332" target="_blank" class="social-btn" title="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+          <path d="M4.98 3C3.34 3 2 4.34 2 5.98s1.34 2.98 2.98 2.98S7.96 7.62 7.96 5.98 6.62 3 4.98 3zM2.4 21.6h5.16V9H2.4v12.6zM9.6 9v12.6h5.16v-6.96c0-1.86.36-3.66 2.64-3.66 2.25 0 2.28 2.1 2.28 3.78V21.6h5.16v-7.8c0-4.44-1.02-7.8-6.54-7.8-2.64 0-4.38 1.44-5.1 2.82h-.06V9H9.6z"/>
+        </svg>
+      </a>
+      <a href="https://github.com/Vishu0089" target="_blank" class="social-btn" title="GitHub">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.4 7.86 10.94.58.1.79-.25.79-.56v-2.07c-3.2.69-3.87-1.38-3.87-1.38-.52-1.33-1.26-1.68-1.26-1.68-1.03-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.66 1.22 3.31.93.1-.73.39-1.22.7-1.5-2.56-.29-5.25-1.29-5.25-5.76 0-1.27.45-2.31 1.16-3.12-.12-.29-.5-1.45.1-3.03 0 0 .96-.31 3.15 1.18a10.8 10.8 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.6 1.58.22 2.74.1 3.03.72.81 1.16 1.85 1.16 3.12 0 4.49-2.7 5.46-5.28 5.75.4.35.76 1.03.76 2.08v3.08c0 .3.21.66.8.55A10.98 10.98 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-img">
+    <img src="vishu_photo.jpg.jpg" alt="Vishu Sharma">
+  </div>
+</section>
+
+
+<!-- ===== ABOUT SECTION ===== -->
+<section id="about-me" class="about-section">
+  <h2>About Me</h2>
+  <div class="about-wrapper">
+
+    <!-- Box 1: Professional Summary -->
+    <div class="about-card">
+      <h3>Professional Summary</h3>
+      <p>
+        I am currently pursuing an MCA (Hons.) in Data Science from Lovely Professional University (LPU). 
+        I’m passionate about converting raw data into meaningful insights through structured analysis, 
+        visualization, and storytelling. With hands-on experience in Python, SQL, Power BI, and Tableau, 
+        I have created analytical dashboards, performance reports, and predictive models. 
+        My goal is to contribute to data-driven decisions that drive innovation and efficiency.
+      </p>
+
+      <div class="about-buttons">
+        <a href="#contact" class="btn">Hire Me</a>
+        <a href="Vishu_sharma_cv.pdf" download class="btn secondary">Download Resume</a>
+      </div>
+    </div>
+
+    <!-- Box 2: Quick Facts -->
+    <div class="about-card">
+      <h3>Quick Facts</h3>
+      <ul>
+        <li><strong>📍 Location:</strong> India</li>
+        <li><strong>💼 Open to:</strong> Internships / Freelance</li>
+        <li><strong>🛠️ Primary Tools:</strong> Python, Power BI, Tableau</li>
+        <li><strong>🎓 Education:</strong> MCA (Hons) — Data Science</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <p style="color:var(--muted)">These are the technologies and tools I work with most.</p>
+      <div class="skills-grid">
+        <div class="skill-card">Python</div>
+        <div class="skill-card">SQL / MySQL</div>
+        <div class="skill-card">Tableau</div>
+        <div class="skill-card">Power BI</div>
+        <div class="skill-card">Pandas</div>
+        <div class="skill-card">NumPy</div>
+        <div class="skill-card">Matplotlib</div>
+        <div class="skill-card">Excel</div>
+        <div class="skill-card">Machine Learning</div>
+        <div class="skill-card">Git & GitHub</div>
+      </div>
+    </section>
+
+  <!-- ===== PROJECTS SECTION ===== -->
+<section id="projects" class="projects-section">
+  <h2>Projects</h2>
+  <p style="color:var(--muted)">Some of my featured data and development projects.</p>
+
+  <div class="projects-grid">
+
+    <!-- Project 1: QR Ordering System -->
+    <div class="project-card">
+      <h3>QR Ordering System (Frontend)</h3>
+      <p>
+        A modern restaurant ordering system where users can scan a QR code to browse the menu, place orders, and make secure payments. 
+        Built with HTML, CSS, and JavaScript for an intuitive user experience.
+      </p>
+      <div class="project-buttons">
+        <a href="https://vishu0089.github.io/Qr_Ordering_system-forntend/" target="_blank" class="btn">Live Demo</a>
+        <a href="https://github.com/Vishu0089/Qr_Ordering_system-forntend" target="_blank" class="btn secondary">GitHub</a>
+      </div>
+    </div>
+
+<!-- Project 2: Rapido Dashboard -->
+<div class="project-card">
+  <h3>Rapido Dashboard</h3>
+  <p>
+    A Power BI analytics project visualizing key metrics like bookings, revenue, and cancellations for Rapido. 
+    The dashboard provides deep insights through interactive visuals and KPIs.
+  </p>
+  <div class="project-buttons">
+    <button id="viewGalleryBtn" class="btn">View Screenshots</button>
+    <a href="https://github.com/Vishu0089/Rapido-Dashboard" target="_blank" class="btn secondary">GitHub</a>
+  </div>
+</div>
+
+</section>
+
+
+
+
+<!-- ===== CERTIFICATES SECTION ===== -->
+<section id="certificates" style="margin-top:60px;">
+  <h2>Certificates</h2>
+  <p style="color:var(--muted)">My professional certificates and recognitions.</p>
+
+ <div class="cert-grid">
+  <!-- Certificate 1: HackManthan 2025 -->
+  <div class="cert-card">
+    <img src="3fed74fc-8a8a-4b5d-b480-0506c92e703b - Copy.jpg" alt="HackManthan 2025 Certificate">
+    <div class="actions">
+      <button class="view" onclick="window.open('3fed74fc-8a8a-4b5d-b480-0506c92e703b - Copy.jpg','_blank')">View</button>
+      <button class="download" onclick="window.open('3fed74fc-8a8a-4b5d-b480-0506c92e703b - Copy.jpg')">Download</button>
+    </div>
+  </div>
+
+  <!-- Certificate 2: Tech Blitz 2025 -->
+  <div class="cert-card">
+    <img src="8d082b68-5e1f-40d4-a322-79e8c6159999_page-0001 (1).jpg" alt="Tech Blitz 2025 Certificate">
+    <div class="actions">
+      <button class="view" onclick="window.open('8d082b68-5e1f-40d4-a322-79e8c6159999_page-0001 (1).jpg','_blank')">View</button>
+      <button class="download" onclick="window.open('8d082b68-5e1f-40d4-a322-79e8c6159999_page-0001 (1).jpg')">Download</button>
+    </div>
+  </div>
+
+  <!-- Certificate 3: Deloitte Data Analytics -->
+  <div class="cert-card">
+    <img src="Data Analytics certificate by Deloitte_page-0001 - Copy.jpg" alt="Deloitte Data Analytics Job Simulation Certificate">
+    <div class="actions">
+      <button class="view" onclick="window.open('Data Analytics certificate by Deloitte_page-0001 - Copy.jpg','_blank')">View</button>
+      <button class="download" onclick="window.open('Data Analytics certificate by Deloitte_page-0001 - Copy.jpg')">Download</button>
+    </div>
+  </div>
+
+  <!-- Certificate 4: Python Certificate -->
+  <div class="cert-card">
+    <img src="Python Certificate_page-0001.jpg" alt="Python Certificate">
+    <div class="actions">
+      <button class="view" onclick="window.open('Data Analytics certificate by Deloitte_page-0001 - Copy.jpg','_blank')">View</button>
+      <button class="download" onclick="window.open('Data Analytics certificate by Deloitte_page-0001 - Copy.jpg')">Download</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+  <!-- ===== CONTACT SECTION ===== -->
+<section id="contact" aria-labelledby="contact-title">
+  <div class="section-title">
+    <h2 id="contact-title">Contact Me</h2>
+    <p style="color:var(--muted)">Feel free to reach out — your message will go straight to my inbox.</p>
+  </div>
+
+  <form id="contactForm" class="contact-form" action="https://formspree.io/f/xanlrwpb" method="POST">
+    <div class="name-row">
+      <div class="field">
+        <label for="firstName">First Name</label>
+        <input id="firstName" name="firstName" type="text" placeholder="John" required>
+      </div>
+      <div class="field">
+        <label for="lastName">Last Name</label>
+        <input id="lastName" name="lastName" type="text" placeholder="Doe" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email <span style="color:var(--accent)">*</span></label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required>
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="text" placeholder="+91 98765 43210">
+    </div>
+
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="Type your message..." required></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" type="submit">Send Message</button>
+      <button id="saveMsg" class="btn secondary" type="button">Save Locally</button>
+      <button id="exportMsgs" class="btn secondary" type="button">Export</button>
+    </div>
+  </form>
+
+  <!-- Saved messages -->
+  <div id="messagesBox" style="display:none;margin-top:20px;">
+    <h3 style="margin-bottom:10px;">Saved Messages</h3>
+    <div id="messagesList" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+</section>
+
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> Vishu Sharma · All Rights Reserved
+  </footer>
+
+  <!-- ===== IMAGE GALLERY MODAL ===== -->
+<div id="galleryModal" class="gallery-modal">
+  <span class="close-btn" id="closeModal">&times;</span>
+  <img id="galleryImage" src="" alt="Rapido Dashboard Screenshot">
+  <div class="gallery-nav">
+    <button id="prevBtn" class="btn secondary">⬅ Prev</button>
+    <button id="nextBtn" class="btn secondary">Next ➡</button>
+  </div>
+</div>
+
+
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    let currentTheme = localStorage.getItem('vishu_theme') || 'dark';
+    html.setAttribute('data-theme', currentTheme);
+    themeToggle.textContent = currentTheme === 'light' ? '🌙' : '☀️';
+
+    themeToggle.addEventListener('click', () => {
+      currentTheme = (currentTheme === 'dark') ? 'light' : 'dark';
+      html.setAttribute('data-theme', currentTheme);
+      localStorage.setItem('vishu_theme', currentTheme);
+      themeToggle.textContent = currentTheme === 'light' ? '🌙' : '☀️';
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ===== GALLERY SCRIPT =====
+    window.addEventListener("load", () => {
+      const screenshots = [
+        "images/Overall.png",
+        "images/Vehicle-type.png",
+        "images/Revenue.png",
+        "images/Cancellation.png",
+        "images/Rating.png"
+      ];
+
+      let currentIndex = 0;
+      const modal = document.getElementById("galleryModal");
+      const modalImg = document.getElementById("galleryImage");
+      const openBtn = document.getElementById("viewGalleryBtn");
+      const closeBtn = document.getElementById("closeModal");
+      const nextBtn = document.getElementById("nextBtn");
+      const prevBtn = document.getElementById("prevBtn");
+
+      if (!openBtn) {
+        console.error("❌ Element with id='viewGalleryBtn' not found.");
+        return;
+      }
+
+      openBtn.addEventListener("click", () => {
+        currentIndex = 0;
+        modal.classList.add("active");
+        modalImg.src = screenshots[currentIndex];
+      });
+
+      closeBtn.addEventListener("click", () => modal.classList.remove("active"));
+      nextBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        currentIndex = (currentIndex + 1) % screenshots.length;
+        modalImg.src = screenshots[currentIndex];
+      });
+      prevBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        currentIndex = (currentIndex - 1 + screenshots.length) % screenshots.length;
+        modalImg.src = screenshots[currentIndex];
+      });
+      modal.addEventListener("click", e => {
+        if (e.target === modal) modal.classList.remove("active");
+      });
+    });
+
+    // ===== LOCAL MESSAGE STORAGE + VIEW / REPLY / DELETE =====
+const form = document.getElementById('contactForm');
+const saveBtn = document.getElementById('saveMsg');
+const exportBtn = document.getElementById('exportMsgs');
+const messagesBox = document.getElementById('messagesBox');
+const messagesList = document.getElementById('messagesList');
+let savedMessages = JSON.parse(localStorage.getItem('vishu_msgs') || '[]');
+
+function renderMessages() {
+  messagesList.innerHTML = '';
+  if (savedMessages.length === 0) {
+    messagesBox.style.display = 'none';
+    return;
+  }
+  messagesBox.style.display = 'block';
+  savedMessages.forEach((msg, index) => {
+    const div = document.createElement('div');
+    div.className = 'msg-item';
+    div.innerHTML = `
+      <div><strong>${msg.name}</strong> (${msg.email})<br>${msg.message}</div>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button class="btn secondary" onclick="replyMsg(${index})">Reply</button>
+        <button class="btn secondary" onclick="deleteMsg(${index})">Delete</button>
+      </div>
+    `;
+    messagesList.appendChild(div);
+  });
+}
+
+function replyMsg(index) {
+  const msg = savedMessages[index];
+  window.location.href = `mailto:${msg.email}?subject=Reply from Vishu Sharma&body=Hi ${msg.name},%0A%0A`;
+}
+
+function deleteMsg(index) {
+  savedMessages.splice(index, 1);
+  localStorage.setItem('vishu_msgs', JSON.stringify(savedMessages));
+  renderMessages();
+}
+
+saveBtn.addEventListener('click', () => {
+  const formData = new FormData(form);
+  const msg = {
+    name: formData.get('name'),
+    email: formData.get('email'),
+    phone: formData.get('phone'),
+    message: formData.get('message'),
+    date: new Date().toLocaleString()
+  };
+  savedMessages.push(msg);
+  localStorage.setItem('vishu_msgs', JSON.stringify(savedMessages));
+  renderMessages();
+  alert('✅ Message saved locally!');
+});
+
+exportBtn.addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(savedMessages, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'saved_messages.json';
+  a.click();
+});
+
+renderMessages();
+
+// ===== CERTIFICATE UPLOAD / VIEW / DELETE / DOWNLOAD =====
+const certInput = document.getElementById('certUpload');
+const certList = document.getElementById('certList');
+let certificates = JSON.parse(localStorage.getItem('vishu_certs') || '[]');
+
+function renderCertificates() {
+  certList.innerHTML = '';
+  if (certificates.length === 0) {
+    certList.innerHTML = '<p style="color:var(--muted)">No certificates uploaded yet.</p>';
+    return;
+  }
+
+  certificates.forEach((cert, index) => {
+    const card = document.createElement('div');
+    card.className = 'cert-card';
+    const isPdf = cert.type === 'application/pdf';
+    card.innerHTML = `
+      ${isPdf 
+        ? `<img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" alt="PDF">` 
+        : `<img src="${cert.data}" alt="Certificate">`}
+      <div class="actions">
+        <button class="view" onclick="viewCert(${index})">View</button>
+        <button class="download" onclick="downloadCert(${index})">Download</button>
+        <button class="delete" onclick="deleteCert(${index})">Delete</button>
+      </div>
+    `;
+    certList.appendChild(card);
+  });
+}
+
+function viewCert(index) {
+  const cert = certificates[index];
+  const win = window.open();
+  win.document.write(`<iframe src="${cert.data}" width="100%" height="100%"></iframe>`);
+}
+
+function downloadCert(index) {
+  const cert = certificates[index];
+  const a = document.createElement('a');
+  a.href = cert.data;
+  a.download = cert.name;
+  a.click();
+}
+
+function deleteCert(index) {
+  if (confirm('Delete this certificate?')) {
+    certificates.splice(index, 1);
+    localStorage.setItem('vishu_certs', JSON.stringify(certificates));
+    renderCertificates();
+  }
+}
+
+certInput.addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    certificates.push({
+      name: file.name,
+      type: file.type,
+      data: ev.target.result
+    });
+    localStorage.setItem('vishu_certs', JSON.stringify(certificates));
+    renderCertificates();
+  };
+  reader.readAsDataURL(file);
+});
+
+renderCertificates();
+
+
+    
+  </script>
+</body>
+</html>
